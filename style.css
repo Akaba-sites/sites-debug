@@ -1,0 +1,261 @@
+:root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --input: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --border: #475569;
+    --success: #22c55e;
+    --danger: #ef4444;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+main {
+    width: min(100% - 32px, 480px);
+    margin: 60px auto;
+}
+
+.container {
+    width: min(100% - 32px, 1100px);
+    margin: 40px auto;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 20px;
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+}
+
+p {
+    line-height: 1.6;
+}
+
+label {
+    display: block;
+    margin: 15px 0 6px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--input);
+    color: var(--text);
+    font-size: 15px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--primary);
+}
+
+button, .button {
+    display: inline-block;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+}
+
+button:hover, .button:hover {
+    background: var(--primary-hover);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+button.danger {
+    background: var(--danger);
+}
+
+button.success {
+    background: var(--success);
+    color: #052e16;
+}
+
+button.secondary, .button.secondary {
+    background: var(--input);
+}
+
+.full {
+    width: 100%;
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.row > * {
+    flex: 1;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+nav {
+    background: var(--card);
+    padding: 18px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+a {
+    color: #a5b4fc;
+}
+
+nav a {
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.message {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--input);
+    display: none;
+}
+
+.message.show {
+    display: block;
+}
+
+.message.error {
+    background: #450a0a;
+    color: #fecaca;
+}
+
+.message.success {
+    background: #052e16;
+    color: #bbf7d0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.center {
+    text-align: center;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    color: var(--muted);
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+.oauth-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.oauth-grid button {
+    background: var(--input);
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.checkbox-row input {
+    width: auto;
+}
+
+.info-box {
+    padding: 15px;
+    border-radius: 10px;
+    background: var(--input);
+    overflow-wrap: anywhere;
+}
+
+.section {
+    margin-bottom: 25px;
+}
+
+.license-link {
+    font-size: 10px;
+    color: #888;
+    text-decoration: none;
+}
+
+.license-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    main {
+        margin: 25px auto;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .oauth-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* Made with AI. Please visit: licienc.html */
