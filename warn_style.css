@@ -1,0 +1,79 @@
+.warning {
+    background: #422006;
+    border: 1px solid #f59e0b;
+    color: #fde68a;
+    padding: 16px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.warning h3 {
+    color: #fbbf24;
+    margin-top: 0;
+}
+
+.error-box {
+    background: #450a0a;
+    border: 1px solid #ef4444;
+    color: #fecaca;
+    padding: 16px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.success-box {
+    background: #052e16;
+    border: 1px solid #22c55e;
+    color: #bbf7d0;
+    padding: 16px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.security-notice {
+    background: #172554;
+    border-left: 4px solid #60a5fa;
+    padding: 16px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status.enabled {
+    background: #052e16;
+    color: #86efac;
+}
+
+.status.disabled {
+    background: #450a0a;
+    color: #fca5a5;
+}
+
+.loading {
+    opacity: .6;
+    pointer-events: none;
+}
+
+.spinner {
+    width: 25px;
+    height: 25px;
+    border: 3px solid #475569;
+    border-top-color: #818cf8;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Made with AI. Please visit: licienc.html */
