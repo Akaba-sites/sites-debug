@@ -1,0 +1,86 @@
+name: Deploy Website
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Generate Appwrite config
+        env:
+          PROJECT_API_ENDPOINT: ${{ secrets.PROJECT_API_ENDPOINT }}
+          PROJECT_ID: ${{ secrets.PROJECT_ID }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+
+          endpoint = os.environ["PROJECT_API_ENDPOINT"]
+          project_id = os.environ["PROJECT_ID"]
+
+          if not endpoint or not project_id:
+              raise SystemExit("Appwrite-Konfiguration fehlt.")
+
+          config = {
+              "endpoint": endpoint,
+              "projectId": project_id
+          }
+
+          with open("config.js", "w", encoding="utf-8") as file:
+              file.write(
+                  "window.APP_CONFIG = " +
+                  json.dumps(config) +
+                  ";\n"
+              )
+          PY
+
+      - name: Prepare website
+        run: |
+          mkdir -p _site
+
+          find . -maxdepth 1 -type f \
+            \( -name '*.html' -o -name '*.css' -o -name '*.js' \) \
+            -exec cp {} _site/ \;
+
+          test -f _site/index.html
+          test -f _site/config.js
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+# Made with AI. Please visit: licienc.html
